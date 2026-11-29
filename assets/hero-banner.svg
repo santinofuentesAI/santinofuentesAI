@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#0a1026"/>
+      <stop offset="100%" stop-color="#110b29"/>
+    </linearGradient>
+
+    <radialGradient id="glowCyan" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#00f0ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowViolet" cx="20%" cy="20%" r="45%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00f0ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="techGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1196" height="316" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+    @keyframes pulseNode { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+    .cursor { animation: blink 1.1s infinite; }
+    .pulse-1 { animation: pulseNode 2.4s ease-in-out infinite; }
+    .pulse-2 { animation: pulseNode 3.1s ease-in-out infinite 0.7s; }
+    .pulse-3 { animation: pulseNode 2.8s ease-in-out infinite 1.3s; }
+    .flow { stroke-dasharray: 6 6; animation: dashFlow 2.2s linear infinite; }
+  </style>
+
+  <!-- Main container -->
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="320" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#techGrid)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#glowViolet)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#glowCyan)"/>
+
+    <!-- Animated horizontal scanner beam -->
+    <rect x="0" y="0" width="1200" height="2" fill="url(#accentLine)" opacity="0.45">
+      <animate attributeName="y" values="0;320;0" dur="8s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- HUD Corner Brackets -->
+    <path d="M 24 44 L 24 24 L 44 24" fill="none" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.8"/>
+    <path d="M 1156 24 L 1176 24 L 1176 44" fill="none" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.8"/>
+    <path d="M 24 276 L 24 296 L 44 296" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="0.8"/>
+    <path d="M 1156 296 L 1176 296 L 1176 276" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="0.8"/>
+
+    <!-- Right-side Autonomous Neural Core & Orbital HUD -->
+    <g transform="translate(960, 160)">
+      <!-- Outer dashed ring rotating clockwise -->
+      <circle cx="0" cy="0" r="108" fill="none" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.35" stroke-dasharray="10 8 2 8">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="28s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Middle arc ring rotating counter-clockwise -->
+      <circle cx="0" cy="0" r="82" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="48 24 14 24">
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="18s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Inner precision ring -->
+      <circle cx="0" cy="0" r="54" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="4 6">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="12s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Neural connections -->
+      <line x1="-68" y1="-44" x2="0" y2="0" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.5" class="flow"/>
+      <line x1="72" y1="-36" x2="0" y2="0" stroke="#a78bfa" stroke-width="1.2" stroke-opacity="0.5" class="flow"/>
+      <line x1="-58" y1="54" x2="0" y2="0" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.5" class="flow"/>
+      <line x1="62" y1="52" x2="0" y2="0" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.5" class="flow"/>
+
+      <!-- Pulsing Neural Nodes -->
+      <circle cx="-68" cy="-44" r="5" fill="#00f0ff" class="pulse-1"/>
+      <circle cx="72" cy="-36" r="5" fill="#a78bfa" class="pulse-2"/>
+      <circle cx="-58" cy="54" r="4.5" fill="#38bdf8" class="pulse-3"/>
+      <circle cx="62" cy="52" r="5" fill="#00f0ff" class="pulse-1"/>
+
+      <!-- Core Node -->
+      <circle cx="0" cy="0" r="22" fill="#0b132b" stroke="#00f0ff" stroke-width="2">
+        <animate attributeName="r" values="21;24;21" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="0" cy="0" r="8" fill="#00f0ff" opacity="0.9">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="0" y="132" text-anchor="middle" fill="#64748b" font-size="10" letter-spacing="3" class="mono">NEURAL_CORE // ACTIVE</text>
+    </g>
+
+    <!-- Left-side Identity Content -->
+    <g transform="translate(64, 72)">
+      <!-- Status pill -->
+      <rect x="0" y="0" width="318" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="16" cy="13" r="4" fill="#10b981" class="cursor"/>
+      <text x="28" y="17" fill="#94a3b8" font-size="11.5" letter-spacing="1.6" class="mono">SYS://AI_ENGINEER // ONLINE</text>
+
+      <!-- Name -->
+      <text x="0" y="88" fill="url(#nameGrad)" font-size="52" font-weight="800" letter-spacing="1.5" class="sans">SANTINO FUENTES</text>
+
+      <!-- Role subtitle -->
+      <text x="2" y="122" fill="#38bdf8" font-size="16" font-weight="600" letter-spacing="2.6" class="mono">INGENIERO EN IA  ·  AUTONOMOUS AGENTS  ·  EDGE &amp; ML SYSTEMS</text>
+
+      <!-- Divider bar -->
+      <rect x="0" y="142" width="520" height="2" fill="url(#accentLine)"/>
+
+      <!-- Terminal prompt line -->
+      <text x="0" y="178" fill="#cbd5e1" font-size="14.5" class="mono">&gt;_ Architecting causal agent auditors, local-first AI &amp; scalable ML</text>
+      <rect x="590" y="165" width="9" height="16" fill="#00f0ff" class="cursor"/>
+    </g>
+  </g>
+
+  <!-- Outer subtle neon border -->
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="18" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+</svg>
